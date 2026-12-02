@@ -19,7 +19,7 @@ const rewrites: Rewrite[] = [
       fa: "شما ایجادکننده درخواست نیستید و دسترسی به لغو آن برای شما وجود ندارد؛ برای اطلاعات بیشتر می‌توانید با پشتیبانی تماس بگیرید.",
       en: "“You are not the creator of the request and don’t have access to cancel it. For more information, you can contact support.”",
     },
-    changes: ["what failed → why it failed", "no next step → contact support"],
+    changes: ["what failed → why it failed", "dead end → support, since only a person can act"],
   },
   {
     label: "Internal jargon",
@@ -190,14 +190,25 @@ export default function ErrorMessagesCase() {
       {/* 6b */}
       <section className="cs-reveal">
         <span className="cs-num">Decision 4</span>
-        <h2>When the cause isn&apos;t ours, say so</h2>
+        <h2>Send people to support only when a person is needed</h2>
         <p>
-          Some errors come from outside services, such as card inquiry. Neither the user nor we can
-          fix them, so the message says what it can: try again in a few minutes, and contact support
-          if it keeps happening. Support is the last step, there for trust, not a dead end.
+          The goal was never to keep users away from support. It was to stop the tickets that only
+          asked &ldquo;what do I do now?&rdquo;, so the support team&apos;s time went to the cases
+          that really need a person. So every message answers one question first: can the user fix
+          this on their own?
+        </p>
+        <ol className="cs-rules is-plain">
+          <li><span><b>If they can,</b> the message gives the fix: check the details, use the new sample file, try again. Support isn&apos;t mentioned.</span></li>
+          <li><span><b>If they can&apos;t,</b> because it needs someone with more access, the message says why and names support as the way forward, so nobody is left stuck.</span></li>
+          <li><span><b>If the cause isn&apos;t ours,</b> such as an outside card inquiry service, the message says so: try again in a few minutes, and contact support only if it keeps happening.</span></li>
+        </ol>
+        <p>
+          Support stays in the message where it&apos;s the real next step, there for trust, not as a
+          dead end or a default.
         </p>
         <p className="cs-trade">
-          <b>Trade-off:</b> these messages still send some users to support.
+          <b>Trade-off:</b> some messages still send users to support, on purpose, when only a person
+          can help.
         </p>
       </section>
 
