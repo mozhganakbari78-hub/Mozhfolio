@@ -241,9 +241,18 @@ export default function DesignSystemCase() {
         <h2>Fewer questions, and better ones</h2>
         <p>
           Repeat questions from developers dropped from about 8 a day to about 3, observed by the
-          team rather than measured with a tool. The questions that remain are different too:
-          &ldquo;does this new case need a system decision?&rdquo;
+          team rather than measured with a tool.
         </p>
+        <p>
+          What changed more is what they ask about. The naming questions, &ldquo;which colour is
+          this in our code?&rdquo;, stopped. The ones that remain are the parts a token can&apos;t
+          answer:
+        </p>
+        <ol className="cs-rules is-plain">
+          <li><span><b>Edge cases.</b> Very long text, empty states, small screens, or real data that doesn&apos;t fit the design.</span></li>
+          <li><span><b>Behaviour.</b> How something should move, validate or step through, not what it looks like.</span></li>
+        </ol>
+        <p>Those are the questions worth a designer&apos;s time.</p>
       </section>
 
       {/* 11 */}
