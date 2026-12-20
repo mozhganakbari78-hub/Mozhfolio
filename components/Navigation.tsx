@@ -52,7 +52,7 @@ export default function Navigation() {
             style={{ color: "var(--text-primary)" }}
             aria-label="Mozhgan Akbari home"
           >
-            <Logo className="h-[22px] w-auto" />
+            <Logo className="h-[18px] w-auto" />
           </a>
 
           {/* Desktop nav */}
