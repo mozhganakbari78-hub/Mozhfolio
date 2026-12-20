@@ -431,3 +431,38 @@ html:not(.hydrated) [data-reveal],
 /* Looping scenes add this while they are off screen (see lib/useOnScreen):
    every CSS animation inside them pauses until they scroll back. */
 .is-offscreen, .is-offscreen * { animation-play-state: paused !important; }
+
+/* ── Logo switch (components/Logo.tsx): off at rest, on when the logo link is
+   hovered or focused, always on where there is no hover. The knob (the o) and
+   the i trade places, like a real switch. ── */
+.logo-switch .track { fill: transparent; stroke: currentColor; transition: fill .3s ease, stroke .3s ease; }
+.logo-switch .knob { fill: currentColor; transform: translateX(-50.82px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), fill .3s ease; }
+.logo-switch .istem { stroke: currentColor; transform: translateX(52.03px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), stroke .3s ease; }
+.logo-switch .idot { fill: currentColor; transform: translateX(52.03px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.logo-link:hover .logo-switch .track, .logo-link:focus-visible .logo-switch .track { fill: #0174DC; stroke: #0174DC; }
+.logo-link:hover .logo-switch .knob, .logo-link:focus-visible .logo-switch .knob { fill: #fff; transform: none; }
+.logo-link:hover .logo-switch .istem, .logo-link:focus-visible .logo-switch .istem { stroke: #fff; transform: none; }
+.logo-link:hover .logo-switch .idot, .logo-link:focus-visible .logo-switch .idot { transform: none; }
+@media (hover: none) {
+  .logo-switch .track { fill: #0174DC; stroke: #0174DC; }
+  .logo-switch .knob { fill: #fff; transform: none; }
+  .logo-switch .istem { stroke: #fff; transform: none; }
+  .logo-switch .idot { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-switch .track, .logo-switch .knob, .logo-switch .istem, .logo-switch .idot { transition: none; }
+}
+
+/* Hint that the logo is alive: shortly after the page loads, the switch flips
+   on and back off once, by itself. Only where hover exists (that's where the
+   interaction is) and only without reduced motion. */
+@keyframes logo-demo-track { 0%, 100% { fill: transparent; stroke: currentColor; } 30%, 62% { fill: #0174DC; stroke: #0174DC; } }
+@keyframes logo-demo-knob { 0%, 100% { transform: translateX(-50.82px); fill: currentColor; } 30%, 62% { transform: none; fill: #fff; } }
+@keyframes logo-demo-istem { 0%, 100% { transform: translateX(52.03px); stroke: currentColor; } 30%, 62% { transform: none; stroke: #fff; } }
+@keyframes logo-demo-idot { 0%, 100% { transform: translateX(52.03px); } 30%, 62% { transform: none; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .logo-link .logo-switch .track { animation: logo-demo-track 1.8s cubic-bezier(.5, 0, .3, 1) 1.4s 1; }
+  .logo-link .logo-switch .knob { animation: logo-demo-knob 1.8s cubic-bezier(.5, 0, .3, 1) 1.4s 1; }
+  .logo-link .logo-switch .istem { animation: logo-demo-istem 1.8s cubic-bezier(.5, 0, .3, 1) 1.4s 1; }
+  .logo-link .logo-switch .idot { animation: logo-demo-idot 1.8s cubic-bezier(.5, 0, .3, 1) 1.4s 1; }
+}

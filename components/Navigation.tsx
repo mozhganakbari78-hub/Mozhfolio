@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import Logo from "@/components/Logo";
 
 const navLinks = [
   { label: "Work", href: "#projects" },
@@ -47,11 +48,11 @@ export default function Navigation() {
         >
           <a
             href="#"
-            className="text-sm font-medium tracking-tight"
+            className="logo-link flex items-center"
             style={{ color: "var(--text-primary)" }}
             aria-label="Mozhgan Akbari home"
           >
-            M.Akbari
+            <Logo className="h-[18px] w-auto" />
           </a>
 
           {/* Desktop nav */}
