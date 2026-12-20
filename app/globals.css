@@ -435,10 +435,10 @@ html:not(.hydrated) [data-reveal],
 /* ── Logo switch (components/Logo.tsx): off at rest, on when the logo link is
    hovered or focused, always on where there is no hover. The knob (the o) and
    the i trade places, like a real switch. ── */
-.logo-switch .track { fill: transparent; stroke: currentColor; stroke-width: 6; transition: fill .3s ease, stroke .3s ease; }
-.logo-switch .knob { fill: currentColor; transform: translateX(-52.5px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), fill .3s ease; }
-.logo-switch .istem { stroke: currentColor; transform: translateX(53.75px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), stroke .3s ease; }
-.logo-switch .idot { fill: currentColor; transform: translateX(53.75px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.logo-switch .track { fill: transparent; stroke: currentColor; transition: fill .3s ease, stroke .3s ease; }
+.logo-switch .knob { fill: currentColor; transform: translateX(-50.82px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), fill .3s ease; }
+.logo-switch .istem { stroke: currentColor; transform: translateX(52.03px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), stroke .3s ease; }
+.logo-switch .idot { fill: currentColor; transform: translateX(52.03px); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
 .logo-link:hover .logo-switch .track, .logo-link:focus-visible .logo-switch .track { fill: #0174DC; stroke: #0174DC; }
 .logo-link:hover .logo-switch .knob, .logo-link:focus-visible .logo-switch .knob { fill: #fff; transform: none; }
 .logo-link:hover .logo-switch .istem, .logo-link:focus-visible .logo-switch .istem { stroke: #fff; transform: none; }
