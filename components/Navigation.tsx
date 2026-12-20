@@ -48,7 +48,7 @@ export default function Navigation() {
         >
           <a
             href="#"
-            className="flex items-center"
+            className="logo-link flex items-center"
             style={{ color: "var(--text-primary)" }}
             aria-label="Mozhgan Akbari home"
           >
