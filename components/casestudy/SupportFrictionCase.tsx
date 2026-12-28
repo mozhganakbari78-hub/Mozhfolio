@@ -223,6 +223,11 @@ export default function SupportFrictionCase() {
         <span className="cs-num">Decision 3</span>
         <h2>Match exact words first, meaning later</h2>
         <p>
+          The FAQ itself wasn&apos;t written from a blank page. I wrote its 89 questions from the
+          topics and cases that kept recurring in the tickets, and added a few that weren&apos;t
+          there yet but that I judged users would need.
+        </p>
+        <p>
           With Claude, I pulled keywords for every question and handed the backend team a full
           document. They pushed back: matching all of it was too heavy to build for now.
         </p>
